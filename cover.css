@@ -656,3 +656,41 @@ html.dark #panel {
 .bp-solo .bp-devices { right: 64px; }
 .bp-solo .bp-side { left: 26px; width: 214px; }
 .bp-solo .bp-caption { font-size: 19px; line-height: 1.22; width: 214px; }
+
+@media (max-width: 582px) {
+  .bp-side, .bp-solo .bp-side {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    inset: 16px 14px auto;
+    width: auto;
+  }
+  .bp-brand { flex: none; }
+  .bp-texts { flex: 1; margin-top: 0; min-width: 0; }
+  .bp-caption, .bp-solo .bp-caption {
+    font-size: clamp(12px, 3.2vw, 14px);
+    line-height: 1.25;
+    width: 100%;
+  }
+  .bp-devices, .bp-solo .bp-devices {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 142fr) minmax(0, 219fr);
+    height: auto;
+    inset: 54px 0 46px;
+    margin-inline: auto;
+    width: min(calc(100% - 28px), 246px);
+  }
+  .bp-solo .bp-devices {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(calc(100% - 28px), 146px);
+  }
+  .bp-phone { border-radius: 18px; padding: 2px; }
+  .bp-phone .bp-screen, .bp-pad .bp-screen { box-sizing: border-box; height: auto; width: 100%; }
+  .bp-phone .bp-screen { aspect-ratio: 137 / 292; border-radius: 16px; border-width: 2px; }
+  .bp-phone::before { box-shadow: 0 14px 0 #55585f, 0 28px 0 #55585f; height: 10px; top: 21%; }
+  .bp-phone::after { height: 20px; top: 31%; }
+  .bp-pad { border-radius: 12px; }
+  .bp-pad .bp-screen { aspect-ratio: 215 / 302; border-radius: 10px; border-width: 5px; }
+  .bp-pad::before { top: 4px; }
+}

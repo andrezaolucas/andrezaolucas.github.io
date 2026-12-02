@@ -8,11 +8,12 @@
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
   /* ---------------- idioma ---------------- */
-  var lang = 'pt';
-  try {
-    var saved = localStorage.getItem('lang');
-    if (saved === 'pt' || saved === 'en') lang = saved;
-  } catch (e) { /* sem armazenamento, segue em português */ }
+  var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  var lang = languages.map(function (locale) {
+    return (locale || '').toLowerCase().split('-')[0];
+  }).find(function (language) {
+    return language === 'pt' || language === 'en';
+  }) || 'en';
   var fromUrl = new URLSearchParams(location.search).get('lang');
   if (fromUrl === 'pt' || fromUrl === 'en') lang = fromUrl;
 
@@ -20,6 +21,7 @@
 
   function applyLang() {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = t('page.title');
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     $$('[data-jiggle]').forEach(jiggle);
@@ -29,12 +31,6 @@
     renderFolds();
     renderLinks();
     startDoing();
-  }
-
-  function toggleLang() {
-    lang = lang === 'pt' ? 'en' : 'pt';
-    try { localStorage.setItem('lang', lang); } catch (e) { /* ignora */ }
-    applyLang();
   }
 
   /* ---------------- letras que dançam no hover ---------------- */
@@ -133,7 +129,6 @@
     if (reduced) return;
     gsap.fromTo('.col > *:not(.who)', { opacity: 0, y: 34, filter: 'blur(8px)' },
       { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.07, delay: 0.25, clearProps: 'opacity,transform,filter' });
-    gsap.fromTo('.dock', { yPercent: 160 }, { yPercent: 0, duration: 0.8, ease: 'back.out(1.6)', delay: 0.9, clearProps: 'transform' });
   }
   function enterSite() {
     toTop();
@@ -179,7 +174,6 @@
   }
   loader.addEventListener('click', enterSite);
   window.addEventListener('keydown', function (e) { if (!entered && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) enterSite(); });
-  $('#lang').addEventListener('click', toggleLang);
 
   /* ---------------- utilidades ---------------- */
   function el(tag, cls, text) {
@@ -558,9 +552,6 @@
     $('#l-mail').href = 'mailto:' + C.links.mail;
     $('#cta-mail').href = 'mailto:' + C.links.mail;
     $('#cta-gh').href = C.links.github;
-    $('#dock-mail').href = 'mailto:' + C.links.mail;
-    $('#dock-gh').href = C.links.github;
-    $('#dock-li').href = C.links.linkedin;
     $('#l-gh').href = C.links.github;
     $('#l-li').href = C.links.linkedin;
   }
