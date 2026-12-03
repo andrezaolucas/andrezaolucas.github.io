@@ -523,7 +523,9 @@
     panels.appendChild(panel('products', sheetList(C.products.map(function (p) {
       // texto completo e, numa segunda linha, as tecnologias
       var entry = richEntry({ logo: logo(p), name: p.name, link: p.link, text: p.text[lang], meta: tx(p.when) });
-      if (p.stack && p.stack.length) entry.querySelector('.stack-entry__body').appendChild(el('span', 'stack-entry__desc stack-entry__tech', p.stack.join(', ')));
+      var body = entry.querySelector('.stack-entry__body');
+      if (p.stack && p.stack.length) body.appendChild(el('span', 'stack-entry__desc stack-entry__tech', p.stack.join(', ')));
+      if (p.cover) body.appendChild(demoButton(p.cover, 'home-link stack-entry__demo'));
       return entry;
     }))));
     panels.appendChild(panel('build', sheetList(C.areas.map(function (a) {

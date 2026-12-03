@@ -355,6 +355,8 @@ html.dark .stack-deck .stack-card { box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
 .stack-logo--framed { border: 1px solid var(--sheet-line); }
 .stack-entry__body { display: flex; flex: 1 1 0%; flex-direction: column; min-width: 0; }
 .stack-entry__body .stack-entry__title { flex: none; }
+.stack-entry__demo { align-items: center; align-self: flex-start; color: var(--t-muted); display: inline-flex; font-size: 13px; gap: 6px; min-height: 44px; text-align: left; }
+.stack-entry__demo svg { flex: none; height: 12px; width: 12px; }
 .stack-entry__desc { color: var(--t-muted); font-size: 13px; line-height: 20px; }
 .stack-home .home-link { text-decoration: none; transition: opacity .18s ease; }
 .stack-home a.home-link:hover, .stack-home button.home-link:hover { opacity: .62; }

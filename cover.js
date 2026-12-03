@@ -707,12 +707,22 @@
   /* ---------- Givaways: tablet e celular lado a lado ----------
      Gravações reais: o site no ar (página inicial, catálogo de ferramentas, roleta) e o fluxo do
      sorteio do Instagram gravado na conta da própria Givaways. */
+  var givawaysPoster = 'cover-assets/giv-fluxo-poster.jpg';
+
   // Fluxo completo do sorteio do Instagram na versão original do site, num vídeo contínuo, só no tablet.
-  function gvFlow(scene, copy) {
-    var timeline = gsap.timeline({ paused: true });
+  function gvFlow(scene, copy, still) {
     var duo = bpDuo(scene, copy, copy.givaways.captions[0], 'givaways');
     scene.classList.add('bp-solo');
-    bpPlay(timeline, bpVideo(duo.pad, 'giv-fluxo'));
+    if (still) {
+      var image = add(duo.pad, 'img', 'bp-clip');
+      image.alt = '';
+      image.src = givawaysPoster;
+      return;
+    }
+    var timeline = gsap.timeline({ paused: true });
+    var video = bpVideo(duo.pad, 'giv-fluxo');
+    video.poster = givawaysPoster;
+    bpPlay(timeline, video);
     // instantes de cada etapa dentro do vídeo
     [3.5, 8.7, 22.4, 27.7, 42.1, 47.6, 52.2].forEach(function (at, index) {
       bpSwap(timeline, duo, copy.givaways.captions[index + 1], at);
@@ -784,8 +794,9 @@
     stop(state);
     state.scenes.textContent = '';
     if (state.reduced) {
-      var still = add(state.scenes, 'div', 'cover-scene cover-scene-closing');
-      closing(still, state.copy).progress(1).kill();
+      var still = add(state.scenes, 'div', 'cover-scene');
+      if (version === 4) gvFlow(still, state.copy, true);
+      else closing(still, state.copy).progress(1).kill();
       return;
     }
 
